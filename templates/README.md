@@ -32,6 +32,14 @@ wc -c < my-app-macos-aarch64
 
 The all-zero digests in the templates are placeholders. They pass validation but every download will be refused until you replace them.
 
+## Add a web UI (optional)
+
+```json
+"ui": { "port": 8080, "args": ["serve", "--host", "127.0.0.1", "--port", "${port}"] }
+```
+
+Users start it with `/setup open my-app` and stop it with `/setup stop my-app`. It must listen on `127.0.0.1` only.
+
 ## Try it
 
 ```bash

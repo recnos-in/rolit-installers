@@ -141,6 +141,28 @@
       "items": {
         "$ref": "#/$defs/check"
       }
+    },
+    "ui": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "args",
+        "port"
+      ],
+      "properties": {
+        "args": {
+          "$ref": "#/$defs/argv"
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 65535
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/(?!/)[A-Za-z0-9/._-]*$"
+        }
+      }
     }
   },
   "$defs": {
