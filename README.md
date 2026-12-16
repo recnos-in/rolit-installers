@@ -31,6 +31,8 @@ The software belongs to its publisher. An installer pins the exact download by S
 
 ## Write one
 
+Start from a [template](templates/), which has a step-by-step guide.
+
 ```bash
 rolit setup new ./my-installer      # --template mcp-binary | mcp-archive
 rolit setup validate ./my-installer

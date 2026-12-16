@@ -1,0 +1,74 @@
+{
+  "$schema": "../../rolit-setup.schema.json",
+  "schema": 1,
+  "id": "my-app",
+  "version": "1.0.0",
+  "title": "My App",
+  "license": "Apache-2.0",
+  "publisher": "Your name or company",
+  "notes": [],
+  "hosts": [
+    "github.com",
+    "release-assets.githubusercontent.com",
+    "objects.githubusercontent.com"
+  ],
+  "artifacts": {
+    "macos-aarch64": {
+      "url": "https://github.com/OWNER/REPO/releases/download/v1.0.0/my-app-macos-aarch64.tar.gz",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size": 1
+    },
+    "linux-x86_64": {
+      "url": "https://github.com/OWNER/REPO/releases/download/v1.0.0/my-app-linux-x86_64.tar.gz",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size": 1
+    },
+    "windows-x86_64": {
+      "url": "https://github.com/OWNER/REPO/releases/download/v1.0.0/my-app-windows-x86_64.zip",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size": 1
+    }
+  },
+  "steps": [
+    {
+      "id": "fetch",
+      "title": "Download My App",
+      "kind": "fetch"
+    },
+    {
+      "id": "unpack",
+      "title": "Unpack My App",
+      "kind": "extract",
+      "member": "my-app"
+    },
+    {
+      "id": "init",
+      "title": "Create the local database",
+      "kind": "run",
+      "args": [
+        "init"
+      ],
+      "creates": "${data.dir}/my-app.db"
+    }
+  ],
+  "bind": {
+    "mcp": {
+      "name": "my-app",
+      "args": [
+        "--db",
+        "${data.dir}/my-app.db",
+        "mcp"
+      ],
+      "tools": {
+        "allow": [
+          "search"
+        ]
+      }
+    }
+  },
+  "checks": [
+    {
+      "kind": "mcp"
+    }
+  ]
+}
