@@ -117,7 +117,9 @@
           "search",
           "get_board",
           "create_plan",
-          "get_plan"
+          "get_plan",
+          "list_resources",
+          "manage_resource"
         ]
       }
     }
