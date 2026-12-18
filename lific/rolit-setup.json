@@ -119,7 +119,26 @@
           "create_plan",
           "get_plan",
           "list_resources",
-          "manage_resource"
+          "manage_resource",
+          "bulk_update",
+          "create_page",
+          "delete",
+          "delete_comment",
+          "edit_comment",
+          "edit_issue",
+          "edit_page",
+          "edit_plan_step",
+          "export",
+          "get_activity",
+          "get_attachment",
+          "get_page",
+          "link_issues",
+          "list_attachments",
+          "move_issue",
+          "unlink_issues",
+          "update_page",
+          "update_plan_step",
+          "upload_attachment"
         ]
       }
     }
