@@ -2,13 +2,14 @@
   "$schema": "../rolit-setup.schema.json",
   "schema": 1,
   "id": "lific",
-  "version": "3.0.5",
+  "version": "4.0.0",
   "title": "Lific issue tracker",
   "license": "Apache-2.0",
   "publisher": "VoidNullable",
   "notes": [
     "macOS binaries are unsigned.",
-    "Windows needs the Visual C++ runtime."
+    "Windows needs the Visual C++ runtime.",
+    "Before upgrading a 3.x database, back it up: the 4.0 upgrade is one-way."
   ],
   "hosts": [
     "github.com",
@@ -17,35 +18,35 @@
   ],
   "artifacts": {
     "macos-aarch64": {
-      "url": "https://github.com/VoidNullable/lific/releases/download/v3.0.5/lific-macos-aarch64",
-      "sha256": "df5244afbcbe70446c5faf9a8955f0850213b632bde032d5900338105f31ec38",
-      "size": 27796176
+      "url": "https://github.com/VoidNullable/lific/releases/download/v4.0.0/lific-macos-aarch64",
+      "sha256": "82d2d47ab4dadd9a30635da2993040a74960dcaf569545982367d859c4d9e3a8",
+      "size": 22315904
     },
     "macos-x86_64": {
-      "url": "https://github.com/VoidNullable/lific/releases/download/v3.0.5/lific-macos-x86_64",
-      "sha256": "e857008bc05aab05657fba3ba74171df946bb46778fcae8140b286eec6626cc4",
-      "size": 30746192
+      "url": "https://github.com/VoidNullable/lific/releases/download/v4.0.0/lific-macos-x86_64",
+      "sha256": "03ef353c0bdfe098902376119c0f33c79ef744e61d185f7bb4abc9a78c98e404",
+      "size": 24510448
     },
     "linux-x86_64": {
-      "url": "https://github.com/VoidNullable/lific/releases/download/v3.0.5/lific-linux-x86_64",
-      "sha256": "ffc3d687e0bb5b9e0f49c628c5063a9c0368b37ec5cd29c2ec30e384674034f3",
-      "size": 32499840
+      "url": "https://github.com/VoidNullable/lific/releases/download/v4.0.0/lific-linux-x86_64",
+      "sha256": "5832135cbf813efa9dbf27f9f9cfbaf0b4e3f9a3e42351ec01be381e92db183e",
+      "size": 25898880
     },
     "linux-aarch64": {
-      "url": "https://github.com/VoidNullable/lific/releases/download/v3.0.5/lific-linux-aarch64",
-      "sha256": "7663a6d9f69a2fdb82323b8fb0b29759e5e1a942285c1f04eb412ab0974eceb3",
-      "size": 28646312
+      "url": "https://github.com/VoidNullable/lific/releases/download/v4.0.0/lific-linux-aarch64",
+      "sha256": "71962f2b248659368e1584471d8654d04abc1cc0348ea9847b31445d64395c33",
+      "size": 22776280
     },
     "windows-x86_64": {
-      "url": "https://github.com/VoidNullable/lific/releases/download/v3.0.5/lific-windows-x86_64.exe",
-      "sha256": "d04abd3d62a83b557952337b6810fcfc05c0f4797ab64331e15217a5b8e4ad7b",
-      "size": 37224960
+      "url": "https://github.com/VoidNullable/lific/releases/download/v4.0.0/lific-windows-x86_64.exe",
+      "sha256": "32d0f04b8791747b01d4ad5a968e43f2a364b0db5c2e5be69a84752ecc66559a",
+      "size": 29689856
     }
   },
   "steps": [
     {
       "id": "fetch",
-      "title": "Download Lific 3.0.5",
+      "title": "Download Lific 4.0.0",
       "kind": "fetch"
     },
     {
@@ -125,15 +126,17 @@
           "delete",
           "delete_comment",
           "edit_comment",
-          "edit_issue",
-          "edit_page",
           "edit_plan_step",
           "export",
           "get_activity",
           "get_attachment",
+          "get_feature",
+          "get_milestone",
           "get_page",
           "link_issues",
           "list_attachments",
+          "manage_feature",
+          "manage_milestone",
           "move_issue",
           "unlink_issues",
           "update_page",
